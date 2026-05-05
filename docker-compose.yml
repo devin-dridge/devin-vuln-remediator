@@ -1,0 +1,14 @@
+services:
+  remediator:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DEVIN_API_KEY
+      - DEVIN_ORG_ID
+      - GITHUB_TOKEN
+      - DRY_RUN
+    volumes:
+      - ./data:/app/data
